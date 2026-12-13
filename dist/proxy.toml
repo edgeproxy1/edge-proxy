@@ -1,0 +1,16 @@
+[server]
+listen = "127.0.0.1:8080"
+upstream = "http://127.0.0.1:3000"
+max_memory_mb = 32
+drain_timeout_secs = 30
+
+[cache]
+max_bytes = 16777216
+default_ttl_secs = 15
+bypass_header = "X-Bypass-Cache"
+
+[rate_limit.routes]
+"/api/login" = { max = 5, window = 60 }
+"/api/search" = { max = 30, window = 60 }
+"/api/*" = { max = 100, window = 60 }
+"/*" = { max = 1000, window = 60 }
